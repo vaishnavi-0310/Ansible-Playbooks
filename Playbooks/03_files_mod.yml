@@ -1,0 +1,17 @@
+---
+- name: File Module
+  hosts: all
+
+  tasks:
+  - name: Create a file
+    file:
+      path: /temp/newfile.txt       #path on remote server where file need to be created
+      state: touch                  #create an empty file  | 'state: absent' to delete file
+      owner: vc
+      group: vc
+      mode: u=rwx,g=rw,o=r          #assign permissions to the file
+
+  - name: Create a directory
+    file:
+      path: /temp/myfolder
+      state: directory              #'state: absent' to delete folder

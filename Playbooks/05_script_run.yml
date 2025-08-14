@@ -1,0 +1,11 @@
+---
+- name: Run a script
+  hosts: all
+
+  tasks:
+  - name: Run a script
+    #shell: /temp/scripts/test.sh    #shell module creates a file at home directory at remote server
+    shell: ./test.sh >> test.log
+    args: 
+      chdir: /temp/scripts
+      creates: test.log

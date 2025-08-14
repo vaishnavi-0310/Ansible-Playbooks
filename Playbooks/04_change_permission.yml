@@ -1,0 +1,9 @@
+---
+- name: Change permissions
+  hosts: all
+
+  tasks:
+  - name: Change permission
+    file:
+      path: /temp/myfile.txt        #Path of existing file on remote server
+      mode: u=rwx,g=rw,o=r

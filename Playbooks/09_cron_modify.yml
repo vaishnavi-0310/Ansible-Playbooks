@@ -1,0 +1,13 @@
+---
+- name: Modify Cron
+  hosts: all
+
+  tasks:
+  - name: Remove Cron Job
+    cron:
+      name: VAR                      #name of env. variable
+      env: yes
+      user: vc
+      job: /temp/scripts/test.sh
+      inserbefore: PATH              #insert before 'PATH' env. variable
+      state: absent                  #to delete 'VAR' env. variable

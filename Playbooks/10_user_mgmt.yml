@@ -1,0 +1,18 @@
+---
+- name: User Management
+  hosts: all
+
+  tasks:
+  - name: Create User
+    user:
+      name: Nick
+      comment: Adding new user for QA team
+      shell: /bin/bash
+      group: QA                               #add user to a existing group
+      #groups: QA,DEV                         #add user to multiple existing groups
+           
+  - name: Delete User
+    user:
+      name: Jhon   
+      state: absent                          #delete this user
+      remove: yes                            #delete data related to this user

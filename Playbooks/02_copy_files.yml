@@ -1,0 +1,13 @@
+---
+- name: Copying files to remote servers
+  hosts: all
+
+  tasks:
+  - name: Copy file
+    copy:                            #copy is module
+      src: /root/myfile.txt          #Path of file on main server
+      dest: /temp/                   #Path on remote servers to copy file
+      owner: vc               
+      group: vc 
+      mode: 0777                     #Assigning permissions to the file / 'mode: ugo+rw'
+      backup: true                   #Taking backup of files

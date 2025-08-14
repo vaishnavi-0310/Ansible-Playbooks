@@ -1,0 +1,16 @@
+---
+- name: Firewall Changes
+  hosts: all
+  become: true
+
+  tasks: 
+  - name: Enable a service(nginx) in firewalld
+    firewalld:
+      port: 80/tcp
+      permanent: true
+      state: enabled
+
+  - name: Reload the firewalld
+    service:
+      name: firewalld
+      state: reloaded

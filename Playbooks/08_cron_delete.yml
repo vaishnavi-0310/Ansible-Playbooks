@@ -1,0 +1,10 @@
+---
+- name: Remove Cron
+  hosts: all
+
+  tasks:
+  - name: Remove Cron Job
+    cron:
+      name: Run Test Script    #name of cron job running on remote server
+      state: absent
+      user: vc
