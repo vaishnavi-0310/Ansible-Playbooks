@@ -1,0 +1,7 @@
+---
+# handlers file for fwd_service  #this file executes at the end
+- name: Reload Firewall
+  service:
+    name: firewalld
+    state: reloaded
+  become: true

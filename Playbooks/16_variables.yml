@@ -1,0 +1,20 @@
+---
+- name: Install and Start the Service
+  hosts: webservers          #Assuming 'webservers' is defined in your Ansible inventory
+  become: true               #Tasks should be run with sudo priviledges
+  vars:                      #define variable
+    - app: nginx
+
+  tasks:
+  - name: Installing nginx
+    yum:                     #Using yum module to install package
+      name: "{{ app }}"           #Name of the package
+      state: present         #Ensure the package is installed
+    tags: i-nginx
+
+  - name: Starting the nginx service
+    service:                 #Using the service module to install package
+      name: "{{ app }}"
+      state: started
+      enabled: true          #Ensure nginx is enabled to start on boot
+    tags: ss-nginx

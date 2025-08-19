@@ -1,7 +1,7 @@
 ---
 - name: Firewall Changes
   hosts: all
-  become: true
+  become: true                        #task will be performed as sudo user
 
   tasks: 
   - name: Enable a service(nginx) in firewalld
@@ -14,3 +14,7 @@
     service:
       name: firewalld
       state: reloaded
+
+
+#commands:
+#ansible-playbook --ask-become-pass 14_firewall.yml

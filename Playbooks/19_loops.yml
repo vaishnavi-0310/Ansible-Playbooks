@@ -1,0 +1,14 @@
+---
+- name: User Management
+  hosts: all
+
+  tasks:
+  - name: User Creation
+    user:
+      name: "{{ item }}"
+      comment: Adding new user for QA team
+      shell: /bin/bash
+    loop:
+      - Alex
+      - Paul
+      - Danny

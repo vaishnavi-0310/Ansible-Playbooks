@@ -1,0 +1,20 @@
+---
+- name: Install Httpd
+  hosts: all         
+
+  tasks:
+  - name: Install httpd on Redhat
+    yum:                     
+      name: httpd            #Name of the package
+      state: present         #Ensure the package is installed
+    when: ansible_os_family == "RedHat"        #condition
+
+  - name: Install apache2 on Ubuntu
+    apt:                     
+      name: apache2            #Name of the package
+      state: present         #Ensure the package is installed
+    when: ansible_os_family == "Ubuntu"        #condition
+
+
+#useful commands:
+#ansible <host> -m setup

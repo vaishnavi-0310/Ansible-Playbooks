@@ -1,0 +1,22 @@
+---
+- name: Firewall Changes
+  hosts: all
+  become: true                        #task will be performed as sudo user
+
+  tasks: 
+  - name: Enable a service(nginx) in firewalld
+    firewalld:
+      port: 80/tcp
+      permanent: true
+      state: enabled
+    notify:
+      - Reload firewalld            #handler name
+
+  handlers:
+  - name: Reload firewalld
+    service:
+      name: firewalld
+      state: reloaded
+
+
+

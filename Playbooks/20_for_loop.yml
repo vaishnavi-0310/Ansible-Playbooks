@@ -1,0 +1,16 @@
+---
+- name: Install the apps
+  hosts: all          
+  become: true               #Tasks should be run with sudo priviledges
+  vars:                      #define variable
+    - apps: [yum,httpd,vim,telnet]    #list
+
+  tasks:
+  - name: Install app
+    yum:                     #Using yum module to install package
+      name: "{{ item }}"           #Name of the package
+      state: present        
+    tags: i-nginx
+    with_items: "{{ apps }}"
+
+  

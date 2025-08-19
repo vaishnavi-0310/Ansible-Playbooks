@@ -1,0 +1,12 @@
+ansible <host-pattern> -m <module> -a "<module_args>" -u <username> -b
+ansible localhost -m ping
+ansible all -m ping
+
+ansible <host-pattern> -m copy -a "src=/home/vc/myfile dest=/temp/scripts/"   
+ansible <host-pattern> -m copy -a "src=/home/vc/myfile dest=/temp/scripts/ mode=0777" -b --ask-become-pass
+ansible all -m service -a "name=nginx state=reloaded"
+ansible all -m shell -a "/temp/scripts/test.sh"
+ansible all -m command -a "free -h"
+ansible all -m command -a "df -h"
+ansible all -m yum -a "name=vim state=present"
+
